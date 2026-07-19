@@ -1,5 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ThemeToggle } from "@/components/ThemeToggle";
+
+const EXAMPLE_FRAMES = [
+  { src: "/examples/frame-4.jpg", alt: "Example frame: a calm smile" },
+  { src: "/examples/frame-1.jpg", alt: "Example frame: laughing" },
+  { src: "/examples/frame-2.jpg", alt: "Example frame: laughing with eyes closed" },
+  { src: "/examples/frame-3.jpg", alt: "Example frame: grinning with a peace sign" },
+];
 
 const STEPS = [
   {
@@ -64,19 +72,19 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Empty strip awaiting exposure */}
+        {/* Example strip fresh from the booth */}
         <div className="hidden justify-center lg:flex">
           <div className="w-52 rotate-2 bg-white p-3 pb-8 shadow-[0_20px_50px_rgba(22,22,22,0.12)]">
             <div className="flex flex-col gap-2">
-              {[1, 2, 3, 4].map((n) => (
-                <div
-                  key={n}
-                  className="flex aspect-[4/3] items-center justify-center bg-neutral-100"
-                >
-                  <span className="exif text-neutral-300">
-                    frame 0{n} — awaiting exposure
-                  </span>
-                </div>
+              {EXAMPLE_FRAMES.map(({ src, alt }) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={alt}
+                  width={540}
+                  height={405}
+                  className="aspect-[4/3] w-full object-cover"
+                />
               ))}
             </div>
             <p className="exif mt-4 text-center text-neutral-500">
