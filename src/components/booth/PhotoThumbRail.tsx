@@ -12,7 +12,7 @@ export function PhotoThumbRail({ photos }: { photos: string[] }) {
         return (
           <div
             key={i}
-            className="aspect-[4/3] w-20 overflow-hidden border border-white/15 bg-darkroom-soft sm:w-24"
+            className="aspect-[4/3] w-16 overflow-hidden border border-white/15 bg-darkroom-soft sm:w-24"
           >
             {src ? (
               <img

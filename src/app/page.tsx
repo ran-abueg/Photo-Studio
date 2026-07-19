@@ -73,7 +73,7 @@ export default function Home() {
         </div>
 
         {/* Example strip fresh from the booth */}
-        <div className="hidden justify-center lg:flex">
+        <div className="flex justify-center pt-4 lg:pt-0">
           <div className="w-52 rotate-2 bg-white p-3 pb-8 shadow-[0_20px_50px_rgba(22,22,22,0.12)]">
             <div className="flex flex-col gap-2">
               {EXAMPLE_FRAMES.map(({ src, alt }) => (

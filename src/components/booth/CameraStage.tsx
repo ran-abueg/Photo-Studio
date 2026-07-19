@@ -151,7 +151,7 @@ export function CameraStage({
       </div>
 
       {/* Rail + shutter */}
-      <div className="flex flex-row items-center gap-8 lg:flex-col">
+      <div className="flex flex-col items-center gap-6 lg:gap-8">
         <PhotoThumbRail photos={seq.photos} />
         <button
           onClick={handleShutter}
