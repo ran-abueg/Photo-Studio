@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 
 export function ShareResult({
   url,
@@ -46,6 +47,18 @@ export function ShareResult({
         >
           {copied ? "Copied" : "Copy"}
         </button>
+      </div>
+
+      {/* QR — kept on a white card so it scans in dark mode too */}
+      <div className="flex items-center gap-5">
+        <div className="shrink-0 rounded-lg bg-white p-3 shadow-[0_8px_24px_rgba(22,22,22,0.12)]">
+          <QRCodeSVG value={url} size={124} marginSize={0} aria-label="QR code for your strip's share link" />
+        </div>
+        <p className="exif text-graphite">
+          point a phone camera here
+          <br />
+          to open the strip
+        </p>
       </div>
 
       <div className="flex flex-wrap gap-3">
