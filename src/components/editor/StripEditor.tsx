@@ -9,6 +9,7 @@ import {
   EXPORT_W,
   PHOTO_SLOTS,
   FOOTER_Y,
+  duoHalves,
 } from "@/lib/strip-layout";
 import { FILTER_PRESETS } from "@/lib/filters";
 import { STRIP_THEMES } from "@/lib/themes";
@@ -44,9 +45,12 @@ const DATE_STAMP = new Date()
 
 export default function StripEditor({
   photos,
+  partnerPhotos,
   onRetakeFrame,
 }: {
   photos: string[];
+  /** duo mode: partner's frames, rendered as the right half of each slot */
+  partnerPhotos?: string[];
   onRetakeFrame?: (index: number) => void;
 }) {
   const [presetId, setPresetId] = useState("none");
@@ -256,14 +260,25 @@ export default function StripEditor({
 
             {/* Photos */}
             <Layer listening={false}>
-              {PHOTO_SLOTS.map((slot, i) => (
-                <FilteredPhoto
-                  key={i}
-                  src={photos[i]}
-                  {...slot}
-                  preset={preset}
-                />
-              ))}
+              {PHOTO_SLOTS.map((slot, i) =>
+                partnerPhotos ? (
+                  duoHalves(slot).map((half, side) => (
+                    <FilteredPhoto
+                      key={`${i}-${side}`}
+                      src={side === 0 ? photos[i] : partnerPhotos[i]}
+                      {...half}
+                      preset={preset}
+                    />
+                  ))
+                ) : (
+                  <FilteredPhoto
+                    key={i}
+                    src={photos[i]}
+                    {...slot}
+                    preset={preset}
+                  />
+                ),
+              )}
               {theme.photoBorder &&
                 PHOTO_SLOTS.map((slot, i) => (
                   <Rect

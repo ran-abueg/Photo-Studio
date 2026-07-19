@@ -70,6 +70,16 @@ export default function Home() {
               <p className="exif mt-1 text-graphite">No account needed</p>
             </div>
           </div>
+
+          <Link
+            href="/room"
+            className="group mt-10 inline-flex items-center gap-2 self-start"
+          >
+            <span className="exif text-shutter">long-distance?</span>
+            <span className="font-medium underline decoration-hairline underline-offset-4 transition-colors group-hover:decoration-shutter">
+              Open a duo booth — two places, one strip
+            </span>
+          </Link>
         </div>
 
         {/* Example strip fresh from the booth */}

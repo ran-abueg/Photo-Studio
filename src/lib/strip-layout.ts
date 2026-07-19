@@ -23,3 +23,13 @@ export const PHOTO_SLOTS = Array.from({ length: PHOTO_COUNT }, (_, i) => ({
 }));
 
 export const FOOTER_Y = STRIP_H - FOOTER_H;
+
+/** Duo layout: each slot splits into left (self) and right (partner) halves. */
+export const HALF_W = PHOTO_W / 2; // 270
+
+export function duoHalves(slot: { x: number; y: number; width: number; height: number }) {
+  return [
+    { x: slot.x, y: slot.y, width: HALF_W, height: slot.height },
+    { x: slot.x + HALF_W, y: slot.y, width: HALF_W, height: slot.height },
+  ];
+}

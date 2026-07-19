@@ -16,10 +16,18 @@ const StripEditor = dynamic(() => import("./StripEditor"), {
 
 export function StripEditorLoader({
   photos,
+  partnerPhotos,
   onRetakeFrame,
 }: {
   photos: string[];
+  partnerPhotos?: string[];
   onRetakeFrame?: (index: number) => void;
 }) {
-  return <StripEditor photos={photos} onRetakeFrame={onRetakeFrame} />;
+  return (
+    <StripEditor
+      photos={photos}
+      partnerPhotos={partnerPhotos}
+      onRetakeFrame={onRetakeFrame}
+    />
+  );
 }

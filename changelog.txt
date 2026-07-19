@@ -46,3 +46,15 @@
 2026-07-19T22:57:06+0800	Write	c:\GitHub\Photo Studio\src\components\booth\PhotoThumbRail.tsx
 2026-07-19T22:57:24+0800	Write	c:\GitHub\Photo Studio\src\components\booth\BoothPage.tsx
 2026-07-19T22:57:40+0800	Write	c:\GitHub\Photo Studio\src\components\booth\ReviewStrip.tsx
+2026-07-19T23:15:11+0800	Write	C:\Users\Ranniel\.claude\plans\let-s-plan-i-want-federated-forest.md
+2026-07-19T23:15:50+0800	Write	c:\GitHub\Photo Studio\src\lib\supabase-realtime.ts
+2026-07-19T23:16:06+0800	Write	c:\GitHub\Photo Studio\src\lib\capture.ts
+2026-07-19T23:17:40+0800	Write	c:\GitHub\Photo Studio\src\hooks\useRoomChannel.ts
+2026-07-19T23:18:45+0800	Write	c:\GitHub\Photo Studio\src\hooks\useDuoCaptureSync.ts
+2026-07-19T23:19:33+0800	Write	c:\GitHub\Photo Studio\src\components\duo\RoomLobby.tsx
+2026-07-19T23:20:05+0800	Write	c:\GitHub\Photo Studio\src\components\duo\DuoCameraStage.tsx
+2026-07-19T23:20:23+0800	Write	c:\GitHub\Photo Studio\src\components\duo\DuoReview.tsx
+2026-07-19T23:22:01+0800	Write	c:\GitHub\Photo Studio\src\components\duo\DuoBoothPage.tsx
+2026-07-19T23:22:08+0800	Write	c:\GitHub\Photo Studio\src\app\room\page.tsx
+2026-07-19T23:22:11+0800	Write	c:\GitHub\Photo Studio\src\app\room\[code]\page.tsx
+2026-07-19T23:24:03+0800	Write	c:\GitHub\Photo Studio\scripts\duo-smoke.js
