@@ -223,7 +223,7 @@ export default function StripEditor({ photos }: { photos: string[] }) {
                 fill={theme.bg}
               />
               <Text
-                text="PHOTO STUDIO"
+                text="STRIPLIGHT"
                 x={0}
                 y={FOOTER_Y + 18}
                 width={STRIP_W}

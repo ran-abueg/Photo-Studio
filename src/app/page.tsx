@@ -24,7 +24,7 @@ export default function Home() {
     <main className="flex-1">
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-5 sm:px-10">
-        <span className="exif">Photo Studio</span>
+        <span className="exif">Striplight</span>
         <div className="flex items-center gap-5">
           <span className="exif text-graphite">EST. 2026 · OPEN 24H</span>
           <ThemeToggle />
@@ -80,7 +80,7 @@ export default function Home() {
               ))}
             </div>
             <p className="exif mt-4 text-center text-neutral-500">
-              photo studio · {new Date().getFullYear()}
+              striplight · {new Date().getFullYear()}
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function Home() {
 
       <footer className="border-t border-hairline">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 sm:px-10">
-          <span className="exif text-graphite">Photo Studio</span>
+          <span className="exif text-graphite">Striplight</span>
           <span className="exif text-graphite">
             Your photos stay yours — strips upload only when you share.
           </span>

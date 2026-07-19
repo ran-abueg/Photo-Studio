@@ -14,7 +14,7 @@ const splineMono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Photo Studio — The booth is open",
+  title: "Striplight — The booth is open",
   description:
     "Step into the booth. Four frames, one strip — capture, style, and share your photo strip.",
 };

@@ -32,12 +32,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const strip = await getStrip(slug).catch(() => null);
-  if (!strip) return { title: "Strip not found — Photo Studio" };
+  if (!strip) return { title: "Strip not found — Striplight" };
   return {
-    title: "Your Photo Strip — Photo Studio",
-    description: "Four frames, one strip. Made in the booth at Photo Studio.",
+    title: "Your Photo Strip — Striplight",
+    description: "Four frames, one strip. Made in the booth at Striplight.",
     openGraph: {
-      title: "Your Photo Strip — Photo Studio",
+      title: "Your Photo Strip — Striplight",
       description: "Four frames, one strip. Made in the booth.",
       images: [strip.publicUrl],
     },
@@ -70,7 +70,7 @@ export default async function SharePage({
     <main className="flex flex-1 flex-col">
       <header className="flex items-center justify-between border-b border-hairline px-6 py-4 sm:px-10">
         <Link href="/" className="exif">
-          Photo Studio
+          Striplight
         </Link>
         <div className="flex items-center gap-5">
           <span className="exif text-graphite">developed {created}</span>

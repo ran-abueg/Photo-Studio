@@ -33,7 +33,7 @@ export function BoothPage() {
         }`}
       >
         <Link href="/" className="exif">
-          Photo Studio
+          Striplight
         </Link>
         <div className="flex items-center gap-5">
           <span

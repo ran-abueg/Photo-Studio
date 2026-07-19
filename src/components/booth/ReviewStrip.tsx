@@ -25,7 +25,7 @@ export function ReviewStrip({
             />
           ))}
         </div>
-        <p className="exif mt-3 text-center text-neutral-500">photo studio</p>
+        <p className="exif mt-3 text-center text-neutral-500">striplight</p>
       </div>
 
       <div className="flex max-w-sm flex-col items-center text-center lg:items-start lg:text-left">
