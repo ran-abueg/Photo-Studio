@@ -1,0 +1,41 @@
+2026-07-19T21:11:03+0800	Write	C:\Users\Ranniel\.claude\plans\let-s-plan-i-want-federated-forest.md
+2026-07-19T21:15:27+0800	Write	c:\GitHub\Photo Studio\src\app\globals.css
+2026-07-19T21:15:36+0800	Write	c:\GitHub\Photo Studio\src\app\layout.tsx
+2026-07-19T21:16:20+0800	Write	c:\GitHub\Photo Studio\src\app\page.tsx
+2026-07-19T21:16:40+0800	Write	c:\GitHub\Photo Studio\src\lib\strip-layout.ts
+2026-07-19T21:16:45+0800	Write	c:\GitHub\Photo Studio\src\lib\capture.ts
+2026-07-19T21:16:57+0800	Write	c:\GitHub\Photo Studio\src\hooks\useCamera.ts
+2026-07-19T21:17:07+0800	Write	c:\GitHub\Photo Studio\src\hooks\useCaptureSequence.ts
+2026-07-19T21:17:30+0800	Write	c:\GitHub\Photo Studio\src\components\booth\CameraError.tsx
+2026-07-19T21:17:33+0800	Write	c:\GitHub\Photo Studio\src\components\booth\CountdownOverlay.tsx
+2026-07-19T21:17:36+0800	Write	c:\GitHub\Photo Studio\src\components\booth\PhotoThumbRail.tsx
+2026-07-19T21:17:53+0800	Write	c:\GitHub\Photo Studio\src\components\booth\CameraStage.tsx
+2026-07-19T21:18:00+0800	Write	c:\GitHub\Photo Studio\src\components\booth\ReviewStrip.tsx
+2026-07-19T21:18:18+0800	Write	c:\GitHub\Photo Studio\src\components\booth\BoothPage.tsx
+2026-07-19T21:18:19+0800	Write	c:\GitHub\Photo Studio\src\app\booth\page.tsx
+2026-07-19T21:19:18+0800	Write	c:\GitHub\Photo Studio\src\lib\filters.ts
+2026-07-19T21:19:22+0800	Write	c:\GitHub\Photo Studio\src\lib\themes.ts
+2026-07-19T21:19:32+0800	Write	c:\GitHub\Photo Studio\src\components\editor\FilteredPhoto.tsx
+2026-07-19T21:19:47+0800	Write	c:\GitHub\Photo Studio\src\lib\elements.ts
+2026-07-19T21:19:54+0800	Write	c:\GitHub\Photo Studio\src\components\editor\OverlayElement.tsx
+2026-07-19T21:20:55+0800	Write	c:\GitHub\Photo Studio\src\components\editor\StripEditor.tsx
+2026-07-19T21:21:28+0800	Write	c:\GitHub\Photo Studio\src\components\editor\EditorToolbar.tsx
+2026-07-19T21:21:35+0800	Write	c:\GitHub\Photo Studio\src\components\editor\ShareResult.tsx
+2026-07-19T21:21:37+0800	Write	c:\GitHub\Photo Studio\src\components\editor\StripEditorLoader.tsx
+2026-07-19T21:21:56+0800	Write	c:\GitHub\Photo Studio\src\lib\supabase-admin.ts
+2026-07-19T21:21:59+0800	Write	c:\GitHub\Photo Studio\src\lib\supabase-browser.ts
+2026-07-19T21:22:04+0800	Write	c:\GitHub\Photo Studio\src\lib\upload.ts
+2026-07-19T21:22:13+0800	Write	c:\GitHub\Photo Studio\src\app\api\strips\route.ts
+2026-07-19T21:22:20+0800	Write	c:\GitHub\Photo Studio\src\app\api\strips\[slug]\confirm\route.ts
+2026-07-19T21:22:28+0800	Write	c:\GitHub\Photo Studio\supabase\migrations\0001_strips.sql
+2026-07-19T21:22:41+0800	Write	c:\GitHub\Photo Studio\src\app\s\[slug]\page.tsx
+2026-07-19T21:22:44+0800	Write	c:\GitHub\Photo Studio\src\app\s\[slug]\not-found.tsx
+2026-07-19T21:24:26+0800	Write	c:\GitHub\Photo Studio\src\lib\upload.ts
+2026-07-19T21:25:26+0800	Write	c:\GitHub\Photo Studio\supabase\migrations\0002_strips_bucket.sql
+2026-07-19T21:25:29+0800	Write	c:\GitHub\Photo Studio\.env.local
+2026-07-19T21:27:10+0800	Write	C:\Users\Ranniel\AppData\Local\Temp\claude\c--GitHub-Photo-Studio\ec656761-b9a7-49f3-b0cd-f8345690598c\scratchpad\smoke.js
+2026-07-19T21:33:12+0800	Write	C:\Users\Ranniel\.claude\projects\c--GitHub-Photo-Studio\memory\photo-studio-supabase-blocked.md
+2026-07-19T21:33:28+0800	Write	C:\Users\Ranniel\.claude\projects\c--GitHub-Photo-Studio\memory\photo-studio-supabase-blocked.md
+2026-07-19T21:33:42+0800	Write	C:\Users\Ranniel\.claude\projects\c--GitHub-Photo-Studio\memory\MEMORY.md
+2026-07-19T21:52:11+0800	Write	c:\GitHub\Photo Studio\.env.local
+2026-07-19T21:56:53+0800	Write	C:\Users\Ranniel\.claude\projects\c--GitHub-Photo-Studio\memory\photo-studio-supabase-blocked.md
