@@ -10,6 +10,19 @@ export type StripTheme = {
   photoBorder?: string;
 };
 
+/** ink for light backgrounds, off-white for dark ones */
+export function contrastText(hex: string): string {
+  const h = hex.replace("#", "");
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 140 ? "#161616" : "#f5f5f0";
+}
+
+export function customTheme(bg: string): StripTheme {
+  return { id: "custom", name: "Custom", bg, text: contrastText(bg) };
+}
+
 export const STRIP_THEMES: StripTheme[] = [
   { id: "white", name: "Classic White", bg: "#ffffff", text: "#161616" },
   { id: "noir", name: "Noir", bg: "#141414", text: "#f5f5f0" },

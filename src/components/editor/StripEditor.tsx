@@ -12,7 +12,7 @@ import {
   duoHalves,
 } from "@/lib/strip-layout";
 import { FILTER_PRESETS } from "@/lib/filters";
-import { STRIP_THEMES } from "@/lib/themes";
+import { STRIP_THEMES, customTheme } from "@/lib/themes";
 import { newSticker, newText, type OverlayEl } from "@/lib/elements";
 import { FilteredPhoto } from "./FilteredPhoto";
 import { OverlayElement } from "./OverlayElement";
@@ -55,6 +55,7 @@ export default function StripEditor({
 }) {
   const [presetId, setPresetId] = useState("none");
   const [themeId, setThemeId] = useState("white");
+  const [customBg, setCustomBg] = useState("#8ec5d6");
   const [elements, setElements] = useState<OverlayEl[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [textEdit, setTextEdit] = useState<TextEdit | null>(null);
@@ -67,7 +68,10 @@ export default function StripEditor({
   const [fonts, setFonts] = useState({ sans: "sans-serif", mono: "monospace" });
 
   const preset = FILTER_PRESETS.find((p) => p.id === presetId)!;
-  const theme = STRIP_THEMES.find((t) => t.id === themeId)!;
+  const theme =
+    themeId === "custom"
+      ? customTheme(customBg)
+      : STRIP_THEMES.find((t) => t.id === themeId)!;
   const scale = displayW / STRIP_W;
 
   // next/font family names are hashed — read the real names from the CSS vars.
@@ -365,6 +369,11 @@ export default function StripEditor({
             onPreset={setPresetId}
             themeId={themeId}
             onTheme={setThemeId}
+            customBg={customBg}
+            onCustomBg={(color) => {
+              setCustomBg(color);
+              setThemeId("custom");
+            }}
             onAddSticker={(emoji) => {
               const el = newSticker(emoji);
               setElements((els) => [...els, el]);

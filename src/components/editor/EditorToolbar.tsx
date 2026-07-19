@@ -25,6 +25,8 @@ export function EditorToolbar({
   onPreset,
   themeId,
   onTheme,
+  customBg,
+  onCustomBg,
   onAddSticker,
   onAddText,
   hasSelection,
@@ -39,6 +41,8 @@ export function EditorToolbar({
   onPreset: (id: string) => void;
   themeId: string;
   onTheme: (id: string) => void;
+  customBg: string;
+  onCustomBg: (color: string) => void;
   onAddSticker: (emoji: string) => void;
   onAddText: () => void;
   hasSelection: boolean;
@@ -113,6 +117,28 @@ export function EditorToolbar({
               }}
             />
           ))}
+
+          {/* custom color picker */}
+          <label
+            title="Custom color"
+            className={`relative h-9 w-9 cursor-pointer rounded-full border-2 transition-transform hover:scale-110 ${
+              themeId === "custom" ? "border-shutter" : "border-graphite/50"
+            }`}
+            style={{
+              background:
+                themeId === "custom"
+                  ? customBg
+                  : "conic-gradient(#e03a2f, #e8b93e, #4da06a, #4a7fd0, #9d5bb5, #e03a2f)",
+            }}
+          >
+            <input
+              type="color"
+              value={customBg}
+              onChange={(e) => onCustomBg(e.target.value)}
+              aria-label="Pick a custom frame color"
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            />
+          </label>
         </div>
       </Section>
 
