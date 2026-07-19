@@ -79,6 +79,12 @@ export default function Home() {
             <span className="font-medium underline decoration-hairline underline-offset-4 transition-colors group-hover:decoration-shutter">
               Open a duo booth — two places, one strip
             </span>
+            <span
+              aria-hidden
+              className="transition-transform group-hover:translate-x-1"
+            >
+              →
+            </span>
           </Link>
         </div>
 

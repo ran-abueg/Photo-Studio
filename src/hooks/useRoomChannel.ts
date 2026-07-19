@@ -19,7 +19,17 @@ export type RoomEvents = {
   retake: { from: string };
 };
 
-type PresenceMeta = { clientId: string; joinedAt: number; ready: boolean };
+type PresenceMeta = {
+  clientId: string;
+  joinedAt: number;
+  ready: boolean;
+  /** heartbeat timestamp — entries that stop beating are ghosts */
+  at: number;
+};
+
+const HEARTBEAT_MS = 20_000;
+/** presence entries older than this are dead connections awaiting server cleanup */
+const STALE_MS = 50_000;
 
 function getClientId(): string {
   const KEY = "striplight-client-id";
@@ -84,6 +94,7 @@ export function useRoomChannel(code: string) {
         clientId: clientIdRef.current,
         joinedAt: joinedAtRef.current,
         ready,
+        at: Date.now(),
       } satisfies PresenceMeta);
     }
   }, []);
@@ -114,7 +125,12 @@ export function useRoomChannel(code: string) {
       Object.values(channel.presenceState<PresenceMeta>())
         .map((metas) => metas[metas.length - 1])
         .filter(
-          (m) => Boolean(m?.clientId) && m.clientId !== clientIdRef.current,
+          (m) =>
+            Boolean(m?.clientId) &&
+            m.clientId !== clientIdRef.current &&
+            // ignore ghosts: dead connections linger until the server's
+            // heartbeat timeout, but they stop refreshing `at`
+            Date.now() - (m.at ?? 0) < STALE_MS,
         );
 
     const syncFromPresence = () => {
@@ -131,6 +147,7 @@ export function useRoomChannel(code: string) {
           clientId: clientIdRef.current,
           joinedAt: joinedAtRef.current,
           ready: readyRef.current,
+          at: Date.now(),
         } satisfies PresenceMeta);
       }
 
@@ -139,6 +156,7 @@ export function useRoomChannel(code: string) {
         clientId: clientIdRef.current,
         joinedAt: joinedAtRef.current,
         ready: readyRef.current,
+        at: Date.now(),
       };
       if (rest.length >= 2) {
         const all = [...rest, mine].sort(
@@ -146,6 +164,7 @@ export function useRoomChannel(code: string) {
         );
         if (all[all.length - 1].clientId === mine.clientId) {
           tracked = false;
+          bouncedFull = true;
           channel.untrack();
           setStatus("full");
           return;
@@ -178,11 +197,13 @@ export function useRoomChannel(code: string) {
     // Presence state only lands with the first `sync` event (not at
     // SUBSCRIBED), so the room-full check and our own track() live there.
     let firstSync = true;
+    let bouncedFull = false;
     channel
       .on("presence", { event: "sync" }, () => {
         if (firstSync) {
           firstSync = false;
           if (others().length >= 2) {
+            bouncedFull = true;
             setStatus("full");
             return;
           }
@@ -192,6 +213,7 @@ export function useRoomChannel(code: string) {
             clientId: clientIdRef.current,
             joinedAt: joinedAtRef.current,
             ready: readyRef.current,
+            at: Date.now(),
           } satisfies PresenceMeta);
           setPartnerReady(Boolean(others()[0]?.ready));
           setStatus(others().length ? "paired" : "waiting");
@@ -205,7 +227,42 @@ export function useRoomChannel(code: string) {
         }
       });
 
+    // Heartbeat: refresh our `at` stamp so we never look like a ghost, and
+    // if we were bounced as "full", retry once the ghosts have gone stale.
+    const heartbeat = window.setInterval(() => {
+      if (tracked) {
+        channel.track({
+          clientId: clientIdRef.current,
+          joinedAt: joinedAtRef.current,
+          ready: readyRef.current,
+          at: Date.now(),
+        } satisfies PresenceMeta);
+      } else if (bouncedFull && others().length < 2) {
+        bouncedFull = false;
+        joinedAtRef.current = Date.now();
+        tracked = true;
+        channel.track({
+          clientId: clientIdRef.current,
+          joinedAt: joinedAtRef.current,
+          ready: readyRef.current,
+          at: Date.now(),
+        } satisfies PresenceMeta);
+        setPartnerReady(Boolean(others()[0]?.ready));
+        setStatus(others().length ? "paired" : "waiting");
+      }
+    }, HEARTBEAT_MS);
+
+    // Leave cleanly on refresh/navigation so the room frees up immediately
+    // instead of waiting for the server's presence timeout.
+    const onPageHide = () => {
+      channel.untrack();
+      supabase.removeChannel(channel);
+    };
+    window.addEventListener("pagehide", onPageHide);
+
     return () => {
+      window.clearInterval(heartbeat);
+      window.removeEventListener("pagehide", onPageHide);
       channelRef.current = null;
       supabase.removeChannel(channel);
     };
