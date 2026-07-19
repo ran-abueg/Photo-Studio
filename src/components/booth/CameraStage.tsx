@@ -15,8 +15,10 @@ import { PhotoThumbRail } from "./PhotoThumbRail";
 
 export function CameraStage({
   onComplete,
+  shots = PHOTO_COUNT,
 }: {
   onComplete: (photos: string[]) => void;
+  shots?: number;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mode, setMode] = useState<CaptureMode>("auto");
@@ -36,6 +38,7 @@ export function CameraStage({
   const { state: seq, start: startSequence, captureOne } = useCaptureSequence(
     videoRef,
     handleComplete,
+    shots,
   );
 
   useEffect(() => {
@@ -45,7 +48,7 @@ export function CameraStage({
 
   const busy = seq.running;
   const started = busy || seq.photos.length > 0;
-  const nextFrame = Math.min(seq.photos.length + 1, PHOTO_COUNT);
+  const nextFrame = Math.min(seq.photos.length + 1, shots);
 
   const handleShutter = () => {
     if (mode === "auto") {
@@ -137,13 +140,13 @@ export function CameraStage({
               <>
                 <span className="animate-rec h-2 w-2 rounded-full bg-shutter" />
                 {mode === "auto"
-                  ? `exposing frame ${nextFrame} of ${PHOTO_COUNT}`
-                  : `frame ${nextFrame} of ${PHOTO_COUNT} — press the shutter`}
+                  ? `exposing frame ${nextFrame} of ${shots}`
+                  : `frame ${nextFrame} of ${shots} — press the shutter`}
               </>
             ) : mode === "auto" ? (
-              <>4 frames · {interval}s countdown each</>
+              <>{shots} frame{shots > 1 ? "s" : ""} · {interval}s countdown{shots > 1 ? " each" : ""}</>
             ) : (
-              <>4 frames · you fire the shutter</>
+              <>{shots} frame{shots > 1 ? "s" : ""} · you fire the shutter</>
             )}
           </span>
           <span className="exif text-neutral-600">mirrored preview</span>
@@ -152,7 +155,7 @@ export function CameraStage({
 
       {/* Rail + shutter */}
       <div className="flex flex-col items-center gap-6 lg:gap-8">
-        <PhotoThumbRail photos={seq.photos} />
+        <PhotoThumbRail photos={seq.photos} count={shots} />
         <button
           onClick={handleShutter}
           disabled={

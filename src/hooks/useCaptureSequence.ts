@@ -31,6 +31,7 @@ const IDLE: SequenceState = {
 export function useCaptureSequence(
   videoRef: React.RefObject<HTMLVideoElement | null>,
   onComplete: (photos: string[]) => void,
+  shots: number = PHOTO_COUNT,
 ) {
   const [state, setState] = useState<SequenceState>(IDLE);
   const timersRef = useRef<number[]>([]);
@@ -68,7 +69,7 @@ export function useCaptureSequence(
       const photos: string[] = [];
       setState({ ...IDLE, running: true });
 
-      for (let shot = 0; shot < PHOTO_COUNT; shot++) {
+      for (let shot = 0; shot < shots; shot++) {
         for (let count = interval; count >= 1; count--) {
           if (cancelledRef.current) return;
           setState((s) => ({ ...s, count }));
@@ -91,7 +92,7 @@ export function useCaptureSequence(
         if (cancelledRef.current) return;
         setState((s) => ({ ...s, flash: false }));
 
-        if (shot < PHOTO_COUNT - 1) {
+        if (shot < shots - 1) {
           await wait(BETWEEN_SHOTS_MS);
           if (cancelledRef.current) return;
         }
@@ -101,13 +102,13 @@ export function useCaptureSequence(
       setState((s) => ({ ...s, running: false }));
       onComplete(photos);
     },
-    [videoRef, onComplete, wait],
+    [videoRef, onComplete, wait, shots],
   );
 
   /** Manual mode: each call captures one frame immediately; completes at 4. */
   const captureOne = useCallback(async () => {
     const video = videoRef.current;
-    if (!video || manualPhotosRef.current.length >= PHOTO_COUNT) return;
+    if (!video || manualPhotosRef.current.length >= shots) return;
     cancelledRef.current = false;
 
     const photo = capturePhoto(video);
@@ -119,14 +120,14 @@ export function useCaptureSequence(
     if (cancelledRef.current) return;
     setState((s) => ({ ...s, flash: false }));
 
-    if (photos.length >= PHOTO_COUNT) {
+    if (photos.length >= shots) {
       await wait(300);
       if (cancelledRef.current) return;
       manualPhotosRef.current = [];
       setState((s) => ({ ...s, running: false }));
       onComplete(photos);
     }
-  }, [videoRef, onComplete, wait]);
+  }, [videoRef, onComplete, wait, shots]);
 
   // Abort if the tab is backgrounded mid-sequence — timers drift and the
   // video element may deliver stale frames.

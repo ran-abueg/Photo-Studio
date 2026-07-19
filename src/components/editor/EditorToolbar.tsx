@@ -20,6 +20,7 @@ function Section({
 }
 
 export function EditorToolbar({
+  onRetakeFrame,
   presetId,
   onPreset,
   themeId,
@@ -33,6 +34,7 @@ export function EditorToolbar({
   sharing,
   shareError,
 }: {
+  onRetakeFrame?: (index: number) => void;
   presetId: string;
   onPreset: (id: string) => void;
   themeId: string;
@@ -54,6 +56,26 @@ export function EditorToolbar({
           Style your strip, then download it or get a share link.
         </p>
       </div>
+
+      {onRetakeFrame && (
+        <Section label="Retake a frame">
+          <div className="flex flex-wrap items-center gap-2">
+            {[0, 1, 2, 3].map((i) => (
+              <button
+                key={i}
+                onClick={() => onRetakeFrame(i)}
+                aria-label={`Retake frame ${i + 1}`}
+                className="rounded-full border border-hairline px-4 py-1.5 text-sm transition-colors hover:border-shutter hover:text-shutter"
+              >
+                ↺ Frame {i + 1}
+              </button>
+            ))}
+          </div>
+          <p className="exif mt-3 text-graphite">
+            reshoot one frame — your filters and stickers stay
+          </p>
+        </Section>
+      )}
 
       <Section label="Filter">
         <div className="flex flex-wrap gap-2">

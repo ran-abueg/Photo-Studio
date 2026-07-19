@@ -42,7 +42,13 @@ const DATE_STAMP = new Date()
   .toUpperCase()
   .replace(",", "");
 
-export default function StripEditor({ photos }: { photos: string[] }) {
+export default function StripEditor({
+  photos,
+  onRetakeFrame,
+}: {
+  photos: string[];
+  onRetakeFrame?: (index: number) => void;
+}) {
   const [presetId, setPresetId] = useState("none");
   const [themeId, setThemeId] = useState("white");
   const [elements, setElements] = useState<OverlayEl[]>([]);
@@ -339,6 +345,7 @@ export default function StripEditor({ photos }: { photos: string[] }) {
           />
         ) : (
           <EditorToolbar
+            onRetakeFrame={onRetakeFrame}
             presetId={presetId}
             onPreset={setPresetId}
             themeId={themeId}

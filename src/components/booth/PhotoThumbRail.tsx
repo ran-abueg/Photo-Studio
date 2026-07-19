@@ -4,10 +4,16 @@
 
 import { PHOTO_COUNT } from "@/lib/strip-layout";
 
-export function PhotoThumbRail({ photos }: { photos: string[] }) {
+export function PhotoThumbRail({
+  photos,
+  count = PHOTO_COUNT,
+}: {
+  photos: string[];
+  count?: number;
+}) {
   return (
     <div className="flex gap-3 lg:flex-col">
-      {Array.from({ length: PHOTO_COUNT }, (_, i) => {
+      {Array.from({ length: count }, (_, i) => {
         const src = photos[i];
         return (
           <div

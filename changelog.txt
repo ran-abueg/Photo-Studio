@@ -43,3 +43,6 @@
 2026-07-19T22:09:29+0800	Write	c:\GitHub\Photo Studio\src\components\ThemeToggle.tsx
 2026-07-19T22:10:05+0800	Write	c:\GitHub\Photo Studio\src\hooks\useCaptureSequence.ts
 2026-07-19T22:11:01+0800	Write	c:\GitHub\Photo Studio\src\components\booth\CameraStage.tsx
+2026-07-19T22:57:06+0800	Write	c:\GitHub\Photo Studio\src\components\booth\PhotoThumbRail.tsx
+2026-07-19T22:57:24+0800	Write	c:\GitHub\Photo Studio\src\components\booth\BoothPage.tsx
+2026-07-19T22:57:40+0800	Write	c:\GitHub\Photo Studio\src\components\booth\ReviewStrip.tsx
