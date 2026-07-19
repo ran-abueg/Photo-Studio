@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCamera } from "@/hooks/useCamera";
 import {
   useCaptureSequence,
@@ -30,6 +30,7 @@ export function DuoCameraStage({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const duoRef = useRef<Duo | null>(null);
+  const [userReady, setUserReady] = useState(false);
 
   const { state: camera, start: startCamera } = useCamera(videoRef);
 
@@ -51,12 +52,14 @@ export function DuoCameraStage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // announce camera readiness via presence
+  // "ready" is an explicit choice: camera up AND the Ready! button pressed
   const { setReady } = room;
+  const cameraUp = camera.status === "ready";
+  const iAmReady = cameraUp && userReady;
   useEffect(() => {
-    setReady(camera.status === "ready");
+    setReady(iAmReady);
     return () => setReady(false);
-  }, [camera.status, setReady]);
+  }, [iAmReady, setReady]);
 
   // hand the finished pair set up to the phase machine
   useEffect(() => {
@@ -70,7 +73,7 @@ export function DuoCameraStage({
     duo.sync.name === "syncing" ||
     duo.sync.name === "capturing" ||
     seq.running;
-  const bothReady = camera.status === "ready" && room.partnerReady;
+  const bothReady = iAmReady && room.partnerReady;
   const collecting = duo.sync.name === "collecting";
   const failed = duo.sync.name === "failed";
 
@@ -78,6 +81,37 @@ export function DuoCameraStage({
     <div className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-10 lg:flex-row lg:gap-12">
       {/* Stage */}
       <div className="relative w-full max-w-2xl">
+        {/* Who's in the booth */}
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <span
+            className={`exif flex items-center gap-2 rounded-full border px-3.5 py-1.5 ${
+              iAmReady
+                ? "border-shutter/60 text-white"
+                : "border-white/15 text-neutral-400"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                iAmReady ? "bg-shutter" : "bg-neutral-500"
+              }`}
+            />
+            you {iAmReady ? "· ready" : cameraUp ? "· in the booth" : "· camera off"}
+          </span>
+          <span
+            className={`exif flex items-center gap-2 rounded-full border px-3.5 py-1.5 ${
+              room.partnerReady
+                ? "border-shutter/60 text-white"
+                : "border-white/15 text-neutral-400"
+            }`}
+          >
+            <span
+              className={`animate-rec h-2 w-2 rounded-full ${
+                room.partnerReady ? "bg-shutter" : "bg-green-500"
+              }`}
+            />
+            partner · {room.partnerReady ? "ready!" : "in the booth"}
+          </span>
+        </div>
         {/* Timer settings */}
         <div
           className={`mb-4 flex flex-wrap items-center gap-x-8 gap-y-3 transition-opacity ${
@@ -155,13 +189,15 @@ export function DuoCameraStage({
                   : `exposing frame ${Math.min(seq.photos.length + 1, 4)} of 4`}
               </>
             ) : bothReady ? (
-              <>both booths ready · {interval}s countdown</>
+              <>both ready · {interval}s countdown · fire away</>
             ) : (
               <>
                 <span className="animate-rec h-2 w-2 rounded-full bg-neutral-500" />
-                {camera.status !== "ready"
+                {!cameraUp
                   ? "waiting for your camera"
-                  : "waiting for partner's camera"}
+                  : !userReady
+                    ? "press Ready! when you're set"
+                    : "waiting for your partner to be ready"}
               </>
             )}
           </span>
@@ -192,6 +228,17 @@ export function DuoCameraStage({
           </p>
           <PhotoThumbRail photos={duo.partnerFrames} />
         </div>
+        <button
+          onClick={() => setUserReady((r) => !r)}
+          disabled={!cameraUp || busy || collecting || failed}
+          className={`rounded-full px-7 py-2.5 font-semibold transition-all enabled:hover:scale-105 disabled:opacity-30 ${
+            userReady
+              ? "border border-shutter text-shutter"
+              : "bg-white text-neutral-900"
+          }`}
+        >
+          {userReady ? "Ready ✓" : "Ready!"}
+        </button>
         <button
           onClick={() => duo.trigger(interval)}
           disabled={!bothReady || busy || collecting || failed}

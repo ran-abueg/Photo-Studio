@@ -51,9 +51,24 @@ let DBG = { A: null, B: null };
       null,
       { timeout: 25000 },
     );
+  const pressReady = async (p) => {
+    const btn = p.getByRole("button", { name: "Ready!", exact: true });
+    await btn.waitFor({ state: "visible", timeout: 25000 });
+    await p.waitForFunction(
+      () => {
+        const b = [...document.querySelectorAll("button")].find((x) => x.textContent.trim() === "Ready!");
+        return b && !b.disabled;
+      },
+      null,
+      { timeout: 25000 },
+    );
+    await btn.click();
+  };
+  await pressReady(A.page);
+  await pressReady(B.page);
   await shutterReady(A.page);
   await shutterReady(B.page);
-  console.log("A+B: paired, both cameras ready");
+  console.log("A+B: paired, both pressed Ready, shutters armed");
   await A.page.screenshot({ path: `${SHOTS}/duo-2-paired.png` });
 
   // C: third wheel
@@ -81,11 +96,13 @@ let DBG = { A: null, B: null };
   await A.page.screenshot({ path: `${SHOTS}/duo-4-review-A.png` });
   await B.page.screenshot({ path: `${SHOTS}/duo-4-review-B.png` });
 
-  // B retakes together → both back to capture
+  // B retakes together → both back to capture, Ready resets
   await B.page.getByRole("button", { name: "Retake together" }).click();
+  await pressReady(A.page);
+  await pressReady(B.page);
   await shutterReady(A.page);
   await shutterReady(B.page);
-  console.log("retake sync OK — both back in capture");
+  console.log("retake sync OK — both back in capture, re-armed");
 
   // B triggers this time
   await B.page.getByRole("button", { name: "Start synchronized capture" }).click();
