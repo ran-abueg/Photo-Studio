@@ -317,7 +317,7 @@ export default function StripEditor({ photos }: { photos: string[] }) {
                 if (e.key === "Enter") commitTextEdit();
                 if (e.key === "Escape") setTextEdit(null);
               }}
-              className="absolute z-10 border border-shutter bg-white/95 px-1 font-semibold text-ink outline-none"
+              className="absolute z-10 border border-shutter bg-white/95 px-1 font-semibold text-neutral-900 outline-none"
               style={{
                 left: textEdit.left,
                 top: textEdit.top,

@@ -4,13 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { capturePhoto } from "@/lib/capture";
 import { PHOTO_COUNT } from "@/lib/strip-layout";
 
-const COUNTDOWN_FROM = 3;
 const TICK_MS = 1000;
 const BETWEEN_SHOTS_MS = 1200;
+const FLASH_MS = 450;
+
+export type CaptureMode = "auto" | "manual";
+export const INTERVALS = [3, 5, 10, 15] as const;
+export type Interval = (typeof INTERVALS)[number];
 
 export type SequenceState = {
   running: boolean;
-  /** 3 → 2 → 1 while counting, null otherwise */
+  /** countdown value while counting (auto mode), null otherwise */
   count: number | null;
   /** brief true at the capture instant, drives the flash overlay */
   flash: boolean;
@@ -31,6 +35,8 @@ export function useCaptureSequence(
   const [state, setState] = useState<SequenceState>(IDLE);
   const timersRef = useRef<number[]>([]);
   const cancelledRef = useRef(false);
+  const activeRef = useRef(false);
+  const manualPhotosRef = useRef<string[]>([]);
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((t) => window.clearTimeout(t));
@@ -39,7 +45,9 @@ export function useCaptureSequence(
 
   const cancel = useCallback(() => {
     cancelledRef.current = true;
+    activeRef.current = false;
     clearTimers();
+    manualPhotosRef.current = [];
     setState(IDLE);
   }, [clearTimers]);
 
@@ -52,44 +60,81 @@ export function useCaptureSequence(
     [],
   );
 
-  const start = useCallback(async () => {
+  /** Auto mode: countdown `interval` seconds before each of the 4 shots. */
+  const start = useCallback(
+    async (interval: Interval) => {
+      cancelledRef.current = false;
+      activeRef.current = true;
+      const photos: string[] = [];
+      setState({ ...IDLE, running: true });
+
+      for (let shot = 0; shot < PHOTO_COUNT; shot++) {
+        for (let count = interval; count >= 1; count--) {
+          if (cancelledRef.current) return;
+          setState((s) => ({ ...s, count }));
+          await wait(TICK_MS);
+        }
+        if (cancelledRef.current) return;
+
+        const video = videoRef.current;
+        if (!video) return;
+        const photo = capturePhoto(video);
+        photos.push(photo);
+        setState((s) => ({
+          ...s,
+          count: null,
+          flash: true,
+          photos: [...photos],
+        }));
+
+        await wait(FLASH_MS);
+        if (cancelledRef.current) return;
+        setState((s) => ({ ...s, flash: false }));
+
+        if (shot < PHOTO_COUNT - 1) {
+          await wait(BETWEEN_SHOTS_MS);
+          if (cancelledRef.current) return;
+        }
+      }
+
+      activeRef.current = false;
+      setState((s) => ({ ...s, running: false }));
+      onComplete(photos);
+    },
+    [videoRef, onComplete, wait],
+  );
+
+  /** Manual mode: each call captures one frame immediately; completes at 4. */
+  const captureOne = useCallback(async () => {
+    const video = videoRef.current;
+    if (!video || manualPhotosRef.current.length >= PHOTO_COUNT) return;
     cancelledRef.current = false;
-    const photos: string[] = [];
-    setState({ ...IDLE, running: true });
 
-    for (let shot = 0; shot < PHOTO_COUNT; shot++) {
-      for (let count = COUNTDOWN_FROM; count >= 1; count--) {
-        if (cancelledRef.current) return;
-        setState((s) => ({ ...s, count }));
-        await wait(TICK_MS);
-      }
+    const photo = capturePhoto(video);
+    manualPhotosRef.current = [...manualPhotosRef.current, photo];
+    const photos = manualPhotosRef.current;
+    setState((s) => ({ ...s, running: true, flash: true, photos }));
+
+    await wait(FLASH_MS);
+    if (cancelledRef.current) return;
+    setState((s) => ({ ...s, flash: false }));
+
+    if (photos.length >= PHOTO_COUNT) {
+      await wait(300);
       if (cancelledRef.current) return;
-
-      const video = videoRef.current;
-      if (!video) return;
-      const photo = capturePhoto(video);
-      photos.push(photo);
-      setState((s) => ({ ...s, count: null, flash: true, photos: [...photos] }));
-
-      await wait(450);
-      if (cancelledRef.current) return;
-      setState((s) => ({ ...s, flash: false }));
-
-      if (shot < PHOTO_COUNT - 1) {
-        await wait(BETWEEN_SHOTS_MS);
-        if (cancelledRef.current) return;
-      }
+      manualPhotosRef.current = [];
+      setState((s) => ({ ...s, running: false }));
+      onComplete(photos);
     }
-
-    setState((s) => ({ ...s, running: false }));
-    onComplete(photos);
   }, [videoRef, onComplete, wait]);
 
   // Abort if the tab is backgrounded mid-sequence — timers drift and the
   // video element may deliver stale frames.
   useEffect(() => {
     const onVisibility = () => {
-      if (document.hidden && timersRef.current.length > 0) cancel();
+      // only abort an actively counting/flashing sequence — switching tabs
+      // between manual shots must not throw photos away
+      if (document.hidden && activeRef.current) cancel();
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
@@ -99,5 +144,5 @@ export function useCaptureSequence(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { state, start, cancel };
+  return { state, start, captureOne, cancel };
 }

@@ -39,3 +39,7 @@
 2026-07-19T21:33:42+0800	Write	C:\Users\Ranniel\.claude\projects\c--GitHub-Photo-Studio\memory\MEMORY.md
 2026-07-19T21:52:11+0800	Write	c:\GitHub\Photo Studio\.env.local
 2026-07-19T21:56:53+0800	Write	C:\Users\Ranniel\.claude\projects\c--GitHub-Photo-Studio\memory\photo-studio-supabase-blocked.md
+2026-07-19T22:09:22+0800	Write	c:\GitHub\Photo Studio\src\app\globals.css
+2026-07-19T22:09:29+0800	Write	c:\GitHub\Photo Studio\src\components\ThemeToggle.tsx
+2026-07-19T22:10:05+0800	Write	c:\GitHub\Photo Studio\src\hooks\useCaptureSequence.ts
+2026-07-19T22:11:01+0800	Write	c:\GitHub\Photo Studio\src\components\booth\CameraStage.tsx

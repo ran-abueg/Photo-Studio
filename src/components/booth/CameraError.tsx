@@ -44,7 +44,7 @@ export function CameraErrorPanel({
       <p className="mt-3 leading-relaxed text-neutral-400">{body}</p>
       <button
         onClick={onRetry}
-        className="mt-8 rounded-full border border-white/40 px-6 py-2.5 font-medium text-white transition-colors hover:bg-white hover:text-ink"
+        className="mt-8 rounded-full border border-white/40 px-6 py-2.5 font-medium text-white transition-colors hover:bg-white hover:text-neutral-900"
       >
         Try again
       </button>

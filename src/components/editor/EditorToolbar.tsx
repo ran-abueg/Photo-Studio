@@ -63,7 +63,7 @@ export function EditorToolbar({
               onClick={() => onPreset(p.id)}
               className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
                 presetId === p.id
-                  ? "border-ink bg-ink text-white"
+                  ? "border-ink bg-ink text-paper"
                   : "border-hairline hover:border-graphite"
               }`}
             >
@@ -82,7 +82,7 @@ export function EditorToolbar({
               title={t.name}
               aria-label={`${t.name} frame`}
               className={`h-9 w-9 rounded-full border-2 transition-transform hover:scale-110 ${
-                themeId === t.id ? "border-shutter" : "border-hairline"
+                themeId === t.id ? "border-shutter" : "border-graphite/50"
               }`}
               style={{
                 background: t.photoBorder
@@ -132,14 +132,14 @@ export function EditorToolbar({
         <div className="flex flex-wrap gap-3">
           <button
             onClick={onDownload}
-            className="rounded-full border border-ink px-6 py-2.5 font-medium transition-colors hover:bg-ink hover:text-white"
+            className="rounded-full border border-ink px-6 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper"
           >
             Download PNG
           </button>
           <button
             onClick={onShare}
             disabled={sharing}
-            className="flex items-center gap-2 rounded-full bg-ink px-6 py-2.5 font-medium text-white transition-transform enabled:hover:scale-105 disabled:opacity-60"
+            className="flex items-center gap-2 rounded-full bg-ink px-6 py-2.5 font-medium text-paper transition-transform enabled:hover:scale-105 disabled:opacity-60"
           >
             {sharing && (
               <span className="animate-rec h-2 w-2 rounded-full bg-shutter" />

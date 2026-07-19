@@ -13,7 +13,7 @@ export default function StripNotFound() {
       </p>
       <Link
         href="/booth"
-        className="mt-8 rounded-full bg-ink px-7 py-3 font-semibold text-white transition-transform hover:scale-105"
+        className="mt-8 rounded-full bg-ink px-7 py-3 font-semibold text-paper transition-transform hover:scale-105"
       >
         Make your own
       </Link>

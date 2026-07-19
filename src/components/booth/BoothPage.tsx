@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CameraStage } from "./CameraStage";
 import { ReviewStrip } from "./ReviewStrip";
 import { StripEditorLoader } from "@/components/editor/StripEditorLoader";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type Phase =
   | { name: "capture" }
@@ -34,13 +35,16 @@ export function BoothPage() {
         <Link href="/" className="exif">
           Photo Studio
         </Link>
-        <span
-          className={`exif ${darkroom ? "text-neutral-500" : "text-graphite"}`}
-        >
-          {phase.name === "capture" && "the booth"}
-          {phase.name === "review" && "contact sheet"}
-          {phase.name === "edit" && "finishing desk"}
-        </span>
+        <div className="flex items-center gap-5">
+          <span
+            className={`exif ${darkroom ? "text-neutral-500" : "text-graphite"}`}
+          >
+            {phase.name === "capture" && "the booth"}
+            {phase.name === "review" && "contact sheet"}
+            {phase.name === "edit" && "finishing desk"}
+          </span>
+          <ThemeToggle />
+        </div>
       </header>
 
       {phase.name === "capture" && (

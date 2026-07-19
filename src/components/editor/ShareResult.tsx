@@ -38,11 +38,11 @@ export function ShareResult({
           readOnly
           value={url}
           onFocus={(e) => e.target.select()}
-          className="w-full rounded-full border border-hairline bg-white px-4 py-2.5 text-sm"
+          className="w-full rounded-full border border-hairline bg-transparent px-4 py-2.5 text-sm"
         />
         <button
           onClick={copy}
-          className="shrink-0 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-105"
+          className="shrink-0 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-transform hover:scale-105"
         >
           {copied ? "Copied" : "Copy"}
         </button>
@@ -53,7 +53,7 @@ export function ShareResult({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-ink px-6 py-2.5 font-medium transition-colors hover:bg-ink hover:text-white"
+          className="rounded-full border border-ink px-6 py-2.5 font-medium transition-colors hover:bg-ink hover:text-paper"
         >
           Open link
         </a>

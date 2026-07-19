@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const STEPS = [
   {
@@ -24,7 +25,10 @@ export default function Home() {
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-5 sm:px-10">
         <span className="exif">Photo Studio</span>
-        <span className="exif text-graphite">EST. 2026 · OPEN 24H</span>
+        <div className="flex items-center gap-5">
+          <span className="exif text-graphite">EST. 2026 · OPEN 24H</span>
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="border-t border-hairline" />
@@ -67,15 +71,15 @@ export default function Home() {
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="flex aspect-[4/3] items-center justify-center bg-paper"
+                  className="flex aspect-[4/3] items-center justify-center bg-neutral-100"
                 >
-                  <span className="exif text-hairline">
+                  <span className="exif text-neutral-300">
                     frame 0{n} — awaiting exposure
                   </span>
                 </div>
               ))}
             </div>
-            <p className="exif mt-4 text-center text-graphite">
+            <p className="exif mt-4 text-center text-neutral-500">
               photo studio · {new Date().getFullYear()}
             </p>
           </div>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSupabaseAdmin, STRIPS_BUCKET } from "@/lib/supabase-admin";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const dynamic = "force-dynamic";
 
@@ -71,7 +72,10 @@ export default async function SharePage({
         <Link href="/" className="exif">
           Photo Studio
         </Link>
-        <span className="exif text-graphite">developed {created}</span>
+        <div className="flex items-center gap-5">
+          <span className="exif text-graphite">developed {created}</span>
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center gap-10 px-6 py-12 lg:flex-row lg:justify-center lg:gap-20">
@@ -95,13 +99,13 @@ export default async function SharePage({
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
               href={`${strip.publicUrl}?download=photo-strip.png`}
-              className="rounded-full bg-ink px-7 py-3 font-semibold text-white transition-transform hover:scale-105"
+              className="rounded-full bg-ink px-7 py-3 font-semibold text-paper transition-transform hover:scale-105"
             >
               Download
             </a>
             <Link
               href="/booth"
-              className="rounded-full border border-ink px-7 py-3 font-medium transition-colors hover:bg-ink hover:text-white"
+              className="rounded-full border border-ink px-7 py-3 font-medium transition-colors hover:bg-ink hover:text-paper"
             >
               Make your own
             </Link>

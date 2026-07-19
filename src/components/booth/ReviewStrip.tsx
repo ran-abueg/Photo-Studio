@@ -25,7 +25,7 @@ export function ReviewStrip({
             />
           ))}
         </div>
-        <p className="exif mt-3 text-center text-graphite">photo studio</p>
+        <p className="exif mt-3 text-center text-neutral-500">photo studio</p>
       </div>
 
       <div className="flex max-w-sm flex-col items-center text-center lg:items-start lg:text-left">
@@ -40,7 +40,7 @@ export function ReviewStrip({
         <div className="mt-8 flex gap-4">
           <button
             onClick={onContinue}
-            className="rounded-full bg-white px-7 py-3 font-semibold text-ink transition-transform hover:scale-105"
+            className="rounded-full bg-white px-7 py-3 font-semibold text-neutral-900 transition-transform hover:scale-105"
           >
             Style my strip
           </button>
